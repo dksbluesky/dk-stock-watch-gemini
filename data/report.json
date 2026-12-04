@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-04 05:39",
+  "generated": "2026-12-04 19:08",
   "market": {
-    "date": "2026-12-03",
-    "futures_net": -106688,
-    "futures_diff": 1387,
+    "date": "2026-12-04",
+    "futures_net": -103586,
+    "futures_diff": 3102,
     "margin_total_yi": 4378.92,
     "margin_total_diff_yi": 37.12,
     "margin_total_sentiment": "轉向積極"
