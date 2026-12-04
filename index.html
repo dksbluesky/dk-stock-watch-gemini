@@ -413,10 +413,14 @@ function renderStock(s_) {
     : `<span class="badge bg-blue">量能平穩</span>`;
 
   return `
-    ${s_.as_of_date ? `<div class="as-of-banner">資料日期：${s_.as_of_date}（受券資比資料更新進度影響）</div>` : ''}
+    ${s_.as_of_date ? `<div class="as-of-banner">籌碼情境以 ${s_.as_of_date} 的收盤價與券資比計算；最新收盤價另列，不參與判定。</div>` : ''}
     <div class="grid">
+      ${s_.latest_price_close != null ? `<div class="card full">
+        <div class="card-label">最新收盤價（${s_.latest_price_date}）</div>
+        <div class="card-value">${s_.latest_price_close.toFixed(2)}</div>
+      </div>` : ''}
       <div class="card">
-        <div class="card-label">收盤價</div>
+        <div class="card-label">分析日收盤價</div>
         <div class="card-value">${s_.price_close.toFixed(2)}</div>
         <div class="card-diff">${pBadge}</div>
       </div>
@@ -574,8 +578,8 @@ function loadData() {
   document.getElementById('tabs').innerHTML = '';
   document.getElementById('pages').innerHTML = '';
 
-  fetchData().then(data => {
-    document.getElementById('updated').textContent = `更新：${data.generated}`;
+  return fetchData().then(data => {
+    document.getElementById('updated').textContent = `報告：${data.generated}`;
 
     const stocks = data.stocks || [];
     window._stockCount = stocks.length;
@@ -603,7 +607,10 @@ function loadData() {
       pagesEl.appendChild(page);
     });
 
-  }).catch(e => renderError(e.message))
+  }).catch(e => {
+    renderError(e.message);
+    throw e;
+  })
     .finally(() => {
       btn.classList.remove('spinning');
       btn.disabled = false;
@@ -645,7 +652,7 @@ async function triggerAndRefresh() {
       localStorage.removeItem(TOKEN_KEY);
       throw new Error('GitHub Token 無效或缺少 Actions workflow 權限，請重新輸入。');
     }
-    if (response.status !== 204) throw new Error(`觸發失敗：HTTP ${response.status}`);
+    if (response.status !== 200 && response.status !== 204) throw new Error(`觸發失敗：HTTP ${response.status}`);
 
     let run = null;
     for (let elapsed = 0; elapsed < 360; elapsed += 15) {
@@ -666,7 +673,7 @@ async function triggerAndRefresh() {
 
     setLabel('⏳ 載入資料...');
     await loadData();
-    alert('最新資料已更新。');
+    alert('分析已完成，報告已重新載入。各股票的資料日期請看卡片。');
   } catch (error) {
     alert(error.message || '更新失敗，請稍後再試。');
   } finally {
@@ -675,9 +682,9 @@ async function triggerAndRefresh() {
   }
 }
 
-document.getElementById('btnRefresh').onclick = loadData;
+document.getElementById('btnRefresh').onclick = () => loadData().catch(() => {});
 document.getElementById('btnUpdate').onclick = triggerAndRefresh;
-loadData();
+loadData().catch(() => {});
 </script>
 <script>
 if ('serviceWorker' in navigator) {

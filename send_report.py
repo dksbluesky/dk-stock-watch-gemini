@@ -99,6 +99,8 @@ def fetch_stock(code, name):
 
         price_close  = float(df_p_sorted.iloc[i]['close'])
         price_change = round(price_close - float(df_p_sorted.iloc[i-1]['close']), 2)
+        latest_price_date = str(df_p_sorted.iloc[-1]['date'])
+        latest_price_close = float(df_p_sorted.iloc[-1]['close'])
 
         ratio_up = ratio_diff > 0
         price_up = price_change > 0
@@ -139,6 +141,8 @@ def fetch_stock(code, name):
             "vol_analysis": vol_analysis,
             "price_close": price_close,
             "price_change": price_change,
+            "latest_price_date": latest_price_date,
+            "latest_price_close": latest_price_close,
         }
     except Exception as e:
         return {"code": code, "name": name, "ok": False, "error": str(e)}
