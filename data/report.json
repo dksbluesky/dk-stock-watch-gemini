@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-16 00:06",
+  "generated": "2026-12-16 17:55",
   "market": {
-    "date": "2026-12-15",
-    "futures_net": -93429,
-    "futures_diff": -1497,
+    "date": "2026-12-16",
+    "futures_net": -99571,
+    "futures_diff": -6142,
     "margin_total_yi": 4180.46,
     "margin_total_diff_yi": -16.08,
     "margin_total_sentiment": "趨於保守"
@@ -26,8 +26,8 @@
       "vol_analysis": "🛡️ 量能平穩，盤勢處於區間震盪。",
       "price_close": 2000.0,
       "price_change": -50.0,
-      "latest_price_date": "2026-12-15",
-      "latest_price_close": 2000.0
+      "latest_price_date": "2026-12-16",
+      "latest_price_close": 2020.0
     },
     {
       "code": "006208",
@@ -46,8 +46,8 @@
       "vol_analysis": "🛡️ 量能平穩，盤勢處於區間震盪。",
       "price_close": 191.4,
       "price_change": -4.55,
-      "latest_price_date": "2026-12-15",
-      "latest_price_close": 191.4
+      "latest_price_date": "2026-12-16",
+      "latest_price_close": 194.25
     },
     {
       "code": "00878",
@@ -66,8 +66,8 @@
       "vol_analysis": "🛡️ 量能平穩，盤勢處於區間震盪。",
       "price_close": 26.79,
       "price_change": -0.68,
-      "latest_price_date": "2026-12-15",
-      "latest_price_close": 26.79
+      "latest_price_date": "2026-12-16",
+      "latest_price_close": 27.23
     },
     {
       "code": "00981A",
@@ -86,8 +86,8 @@
       "vol_analysis": "🛡️ 量能平穩，盤勢處於區間震盪。",
       "price_close": 19.3,
       "price_change": -0.68,
-      "latest_price_date": "2026-12-15",
-      "latest_price_close": 19.3
+      "latest_price_date": "2026-12-16",
+      "latest_price_close": 20.05
     }
   ]
 }
