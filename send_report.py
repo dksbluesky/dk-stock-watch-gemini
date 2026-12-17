@@ -234,6 +234,10 @@ if __name__ == "__main__":
         json.dump(data, f, ensure_ascii=False, indent=2)
     print("[INFO] data/report.json 已寫入")
 
+    if os.getenv("DISABLE_TELEGRAM") == "true":
+        print("[TG] Scheduled delivery disabled")
+        sys.exit(0)
+
     # Send TG
     report = build_tg(market, stocks)
     print("=== REPORT ===")

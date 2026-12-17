@@ -9,6 +9,8 @@ on:
 
 jobs:
   build:
+    env:
+      DISABLE_TELEGRAM: ${{ github.event_name == 'schedule' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -27,8 +29,8 @@ jobs:
       - name: Run script
         env:
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_TOKEN: ${{ github.event_name != 'schedule' && secrets.TELEGRAM_TOKEN || '' }}
+          TELEGRAM_CHAT_ID: ${{ github.event_name != 'schedule' && secrets.TELEGRAM_CHAT_ID || '' }}
         run: python send_report.py
 
       - name: Commit and push data
